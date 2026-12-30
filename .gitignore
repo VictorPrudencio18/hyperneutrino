@@ -1,0 +1,40 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# macOS metadata
+.DS_Store
+._*
+
+# Native C++/Metal build outputs (compiled locally via `make -C native -j4`)
+native/build/
+*.o
+*.dylib
+
+# Sample scratch demos
+3d_game/
+
+# Multi-GB model weights, activation-fitted bridge weights & runtime KV/archive caches (never commit!)
+*.weights
+*.fkvsnap
+*.hctx
+*.gguf
+*.safetensors
+native/bridge_*.bin
+
+# Local run logs, ephemeral test dumps & third-party copyrighted exam PDFs
+*.log
+fields_medal_answer.md
+official_baseline_cache.json
+logic_test_high.json
+enamed_2026/
+knowledge_book/
+goal_project/
+goal_projects/
+goal_demo_test/

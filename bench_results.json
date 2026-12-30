@@ -1,0 +1,293 @@
+{
+  "hardware": {
+    "device_name": "Apple M1",
+    "gpu_cores": 7,
+    "cpu_p_cores": 4,
+    "cpu_e_cores": 4,
+    "total_ram_gb": 8.59,
+    "recommended_working_set_gb": 5.727,
+    "max_buffer_gb": 4.295,
+    "max_threadgroup_kb": 32.0,
+    "measured_mem_bw_gbps": 55.92,
+    "measured_fp16_tflops": 1.38
+  },
+  "official": {
+    "prefill": {
+      "short_64": {
+        "n": 74,
+        "s": 12.529,
+        "tok_s": 5.91,
+        "argmax": 32
+      },
+      "long_256": {
+        "n": 254,
+        "s": 30.167,
+        "tok_s": 8.42,
+        "argmax": 32
+      }
+    },
+    "decode": {
+      "python_code": {
+        "prompt_toks": 55,
+        "gen_toks": 96,
+        "prefill_s": 6.538,
+        "prefill_tok_s": 8.41,
+        "decode_s": 12.165,
+        "decode_tok_s": 7.81,
+        "phys_gb": 5.3
+      },
+      "math_reasoning": {
+        "prompt_toks": 49,
+        "gen_toks": 96,
+        "prefill_s": 6.309,
+        "prefill_tok_s": 7.77,
+        "decode_s": 12.315,
+        "decode_tok_s": 7.71,
+        "phys_gb": 5.3
+      },
+      "portuguese_prose": {
+        "prompt_toks": 54,
+        "gen_toks": 96,
+        "prefill_s": 6.503,
+        "prefill_tok_s": 8.3,
+        "decode_s": 11.849,
+        "decode_tok_s": 8.02,
+        "phys_gb": 5.3
+      },
+      "code_refactor_suffix": {
+        "prompt_toks": 213,
+        "gen_toks": 112,
+        "prefill_s": 24.308,
+        "prefill_tok_s": 8.76,
+        "decode_s": 13.93,
+        "decode_tok_s": 7.97,
+        "phys_gb": 5.301
+      }
+    }
+  },
+  "hyper_prefill": {
+    "short_64": {
+      "n": 74,
+      "s": 1.836,
+      "tok_s": 40.31,
+      "speedup": 6.82,
+      "argmax_match": true
+    },
+    "long_256": {
+      "n": 254,
+      "s": 4.634,
+      "tok_s": 54.82,
+      "speedup": 6.51,
+      "argmax_match": true
+    }
+  },
+  "modes": {
+    "ultra": {
+      "python_code": {
+        "decode_tok_s": 26.11,
+        "decode_speedup_vs_official": 3.34,
+        "prefill_tok_s": 43.27,
+        "gen_toks": 240,
+        "avg_acc": 6.192,
+        "e3_acc": 134,
+        "suf_acc": 1,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.802,
+        "gpu_gb": 5.553,
+        "output_preview": "Here's a clean iterative function to compute Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Compute the nth Fibonacci number.\n\n    Args:\n    n (int): The position in the sequence. n must be non-negative.\n\n    Returns:\n    int: The nth Fibonacci number.\n\n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-n"
+      },
+      "math_reasoning": {
+        "decode_tok_s": 22.05,
+        "decode_speedup_vs_official": 2.86,
+        "prefill_tok_s": 29.72,
+        "gen_toks": 128,
+        "avg_acc": 4.889,
+        "e3_acc": 35,
+        "suf_acc": 0,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.803,
+        "gpu_gb": 5.553,
+        "output_preview": "Here is a proof that the square root of 2 is irrational.\n\n**Step 1: Assume for contradiction that 2 is rational.**\nLet x = √2. Assume x is rational, so x = p/q, where p and q are integers, q ≠ 0, and gcd(p, q) = 1.\n\n**Step 2: Square both sides.**\n(p/q)^2 = 2\np^2 = 2q^2\n\n**Step 3: Show that p is even.**\nSince p^2 is even, p"
+      },
+      "portuguese_prose": {
+        "decode_tok_s": 21.17,
+        "decode_speedup_vs_official": 2.64,
+        "prefill_tok_s": 42.94,
+        "gen_toks": 96,
+        "avg_acc": 1.0,
+        "e3_acc": 0,
+        "suf_acc": 0,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.804,
+        "gpu_gb": 5.553,
+        "output_preview": "A memória unificada é um sistema de memória compartilhada que permite que o processador e a GPU (ou outros processadores) acessar a mesma memória física. No M1, isso significa que a memória é compartilhada entre os núcleos de processamento e a GPU, permitindo que os dados sejam acessados de forma mais eficiente.\n\nA ideia é que, em vez de usar um processador e uma GPU separada, "
+      },
+      "code_refactor_suffix": {
+        "decode_tok_s": 26.47,
+        "decode_speedup_vs_official": 3.32,
+        "prefill_tok_s": 45.08,
+        "gen_toks": 128,
+        "avg_acc": 6.05,
+        "e3_acc": 95,
+        "suf_acc": 6,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.818,
+        "gpu_gb": 5.553,
+        "output_preview": "```python\nfrom typing import Dict, Any, Optional\n\nclass MatrixCache:\n    def __init__(self, max_entries: int, device_name: str) -> None:\n        self.max_entries: int = max_entries\n        self.device_name: str = device_name\n        self.entries: Dict[tuple[int, str], Any] = {}\n        self.hit_count: int = 0\n        self.hit_count: int = 0\n        self.miss_count: int = 0\n\n"
+      },
+      "_aggregate_decode_tok_s": 24.3
+    },
+    "balanced": {
+      "python_code": {
+        "decode_tok_s": 20.58,
+        "decode_speedup_vs_official": 2.64,
+        "prefill_tok_s": 42.17,
+        "gen_toks": 240,
+        "avg_acc": 5.842,
+        "e3_acc": 180,
+        "suf_acc": 4,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.82,
+        "gpu_gb": 5.553,
+        "output_preview": "Here's a clean iterative Python function to compute Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Compute the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The position of the Fibonacci number to compute (0-indexed).\n\n    Returns:\n        int: The nth Fibonacci number.\n\n    Raises:\n        ValueError: If n is negative.\n\n    Example:"
+      },
+      "math_reasoning": {
+        "decode_tok_s": 17.22,
+        "decode_speedup_vs_official": 2.23,
+        "prefill_tok_s": 40.59,
+        "gen_toks": 128,
+        "avg_acc": 4.263,
+        "e3_acc": 62,
+        "suf_acc": 0,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.82,
+        "gpu_gb": 5.553,
+        "output_preview": "Here is a classic proof by contradiction:\n\n1. Assume, for contradiction, that √2 is rational.\n2. Then √2 can be written as a fraction p/q, where p and q are integers with no common factors (in lowest terms).\n3. Squaring both sides gives 2 = p²/q².\n4. Multiplying both sides by q² gives 2q² = p².\n5. This means p² is even, so p must be even (if p were odd, p² would be odd).\n6. Let"
+      },
+      "portuguese_prose": {
+        "decode_tok_s": 14.66,
+        "decode_speedup_vs_official": 1.83,
+        "prefill_tok_s": 42.93,
+        "gen_toks": 96,
+        "avg_acc": 3.0,
+        "e3_acc": 0,
+        "suf_acc": 4,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.82,
+        "gpu_gb": 5.553,
+        "output_preview": "A memória unificada nos chips Apple Silicon M1 é um sistema de memória compartilhada que permite que o processador (CPU) e a GPU (gráficos) utilizem o mesmo pool de memória física. Isso significa que não há uma separação entre a memória do processador e a memória gráfica, como acontece em muitos outros sistemas.\n\nEssa arquitetura oferece várias vantagens:\n\n1. **Eficiência**: Re"
+      },
+      "code_refactor_suffix": {
+        "decode_tok_s": 19.2,
+        "decode_speedup_vs_official": 2.41,
+        "prefill_tok_s": 45.63,
+        "gen_toks": 128,
+        "avg_acc": 7.312,
+        "e3_acc": 96,
+        "suf_acc": 5,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.821,
+        "gpu_gb": 5.553,
+        "output_preview": "```python\nfrom typing import Dict, Tuple, Any\n\nclass MatrixCache:\n    def __init__(self, max_entries: int, device_name: str) -> None:\n        self.max_entries: int = max_entries\n        self.device_name: str = device_name\n        self.entries: Dict[Tuple[int, int], Any] = {}\n        self.hit_count: int = 0\n        self.miss_count: int = 0\n\n    def lookup(self, layer_id: int, ex"
+      },
+      "_aggregate_decode_tok_s": 18.33
+    },
+    "lossless": {
+      "python_code": {
+        "decode_tok_s": 18.63,
+        "decode_speedup_vs_official": 2.39,
+        "prefill_tok_s": 42.74,
+        "gen_toks": 240,
+        "avg_acc": 5.675,
+        "e3_acc": 183,
+        "suf_acc": 4,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.821,
+        "gpu_gb": 5.553,
+        "output_preview": "Here's a clean iterative Python function to compute Fibonacci numbers:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Compute the nth Fibonacci number using an iterative approach.\n\n    Args:\n        n (int): The index of the Fibonacci number to compute (0-indexed).\n\n    Returns:\n        int: The nth Fibonacci number.\n\n    Example:\n        >>> fibonacci(10)\n        55\n    \"\"\"\n    if n"
+      },
+      "math_reasoning": {
+        "decode_tok_s": 15.98,
+        "decode_speedup_vs_official": 2.07,
+        "prefill_tok_s": 38.97,
+        "gen_toks": 128,
+        "avg_acc": 3.742,
+        "e3_acc": 85,
+        "suf_acc": 0,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.821,
+        "gpu_gb": 5.553,
+        "output_preview": "Here is a step-by-step proof that √2 is irrational:\n\n1. Assume, for contradiction, that √2 is rational.\n2. Then √2 can be written as a fraction p/q, where p and q are integers with q ≠ 0, and the fraction is in lowest terms (i.e., gcd(p, q) = 1).\n3. Squaring both sides gives 2 = p²/q².\n4. Multiplying both sides by q² gives 2q² = p².\n5. This means p² is"
+      },
+      "portuguese_prose": {
+        "decode_tok_s": 12.15,
+        "decode_speedup_vs_official": 1.51,
+        "prefill_tok_s": 40.99,
+        "gen_toks": 96,
+        "avg_acc": 2.667,
+        "e3_acc": 1,
+        "suf_acc": 4,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.82,
+        "gpu_gb": 5.553,
+        "output_preview": "A memória unificada nos chips Apple Silicon M1 é um sistema de memória compartilhada que permite que o processador (CPU) e a GPU (gráficos) utilizem o mesmo pool de memória. Isso significa que não há uma separação física entre a memória usada para processamento e a usada para gráficos, como em muitos outros sistemas.\n\nEssa arquitetura oferece várias vantagens:\n\n1. **Eficiência*"
+      },
+      "code_refactor_suffix": {
+        "decode_tok_s": 15.01,
+        "decode_speedup_vs_official": 1.88,
+        "prefill_tok_s": 44.9,
+        "gen_toks": 128,
+        "avg_acc": 7.0,
+        "e3_acc": 94,
+        "suf_acc": 8,
+        "suf64_acc": 0,
+        "t2_calls": 0,
+        "phys_gb": 0.821,
+        "gpu_gb": 5.553,
+        "output_preview": "```python\nfrom typing import Dict, Tuple, Any\n\nclass MatrixCache:\n    def __init__(self, max_entries: int, device_name: str) -> None:\n        self.max_entries: int = max_entries\n        self.device_name: str = device_name\n        self.entries: Dict[Tuple[int, int], Any] = {}\n        self.hit_count: int = 0\n        self.miss_count: int = 0\n\n    def lookup(self, layer_id: int, ex"
+      },
+      "_aggregate_decode_tok_s": 15.87
+    }
+  },
+  "suffix64_verbatim": {
+    "decode_tok_s": 32.73,
+    "gen_toks": 251,
+    "suf_acc": 175,
+    "suf64_acc": 76,
+    "phys_gb": 0.825,
+    "preview": "```python\nclass RingTelemetryBuffer:\n    def __init__(self, capacity: int = 1024) -> None:\n        self.capacity = capacity\n        self.slots = [0.0] * capacity\n        self.count = 0\n        self.head = 0\n\n    def push(self, latency_ms: float) -> None:\n        self.slots[self.head] = latency_ms\n  "
+  },
+  "fibonacci_exec_checks": {
+    "ultra": {
+      "pass": true,
+      "detail": "fib(0)=0, fib(1)=1, fib(10)=55"
+    },
+    "balanced": {
+      "pass": true,
+      "detail": "fib(0)=0, fib(1)=1, fib(10)=55"
+    },
+    "lossless": {
+      "pass": true,
+      "detail": "fib(0)=0, fib(1)=1, fib(10)=55"
+    }
+  },
+  "multi_turn": {
+    "turn1_ttft_ms": 8681.4,
+    "turn2_ttft_ms": 639.1,
+    "turn2_cached": 466,
+    "turn2_total": 484,
+    "turn2_path": "tree16"
+  },
+  "all_exact_lossless": true
+}

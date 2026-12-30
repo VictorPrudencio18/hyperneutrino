@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+
+if [[ -n "${HYPER_NEUTRINO_PYTHON:-}" && -x "${HYPER_NEUTRINO_PYTHON}" ]]; then
+    PY="${HYPER_NEUTRINO_PYTHON}"
+elif [[ -x "$HOME/.local/share/uv/tools/fermion-research/bin/python" ]]; then
+    PY="$HOME/.local/share/uv/tools/fermion-research/bin/python"
+elif [[ -x "$ROOT/.venv/bin/python" ]]; then
+    PY="$ROOT/.venv/bin/python"
+else
+    PY="$(command -v python3)"
+fi
+
+exec "$PY" "$ROOT/hyper_os.py" "$@"

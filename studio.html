@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyperNeutrino-M1 Studio · Neutrino-2 26.4B · 256K HyperContext</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #131722;
+    --panel2: #191f2e;
+    --border: #252d42;
+    --text: #e6ecf8;
+    --muted: #8a97b4;
+    --accent: #4f9cff;
+    --green: #32d583;
+    --amber: #f5b942;
+    --purple: #a78bfa;
+    --red: #f97066;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(79,156,255,0.14);
+    color: var(--accent);
+    border: 1px solid rgba(79,156,255,0.3);
+  }
+  .pill-ctx {
+    background: rgba(50,213,131,0.14);
+    color: var(--green);
+    border-color: rgba(50,213,131,0.32);
+  }
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .hud-item b { color: var(--text); font-weight: 600; }
+  .hud-item .ok { color: var(--green); }
+  .hud-item .warn { color: var(--amber); }
+  .hud-item .purple { color: var(--purple); }
+  .controls {
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .controls label { display: flex; align-items: center; gap: 6px; }
+  select, input[type="number"] {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  button.btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button.btn:hover { border-color: var(--accent); color: var(--accent); }
+  button.btn-primary {
+    background: var(--accent);
+    color: #061020;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.btn-stop {
+    background: rgba(249,112,102,0.16);
+    color: var(--red);
+    border: 1px solid rgba(249,112,102,0.4);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: none;
+  }
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .msg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .msg.user { align-items: flex-end; }
+  .msg.assistant { align-items: flex-start; }
+  .bubble {
+    padding: 12px 15px;
+    border-radius: 12px;
+    line-height: 1.55;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 88%;
+  }
+  .msg.user .bubble {
+    background: #1b2a47;
+    border: 1px solid #2b4575;
+  }
+  .msg.assistant .bubble {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 100%;
+  }
+  details.thinking {
+    background: rgba(167,139,250,0.07);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #c7b8ff;
+  }
+  details.thinking summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--purple);
+    user-select: none;
+  }
+  .think-body {
+    margin-top: 8px;
+    white-space: pre-wrap;
+    color: #b7aed8;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+  }
+  .meta-line {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .meta-line .tag {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+  }
+  .meta-line .tag-ctx {
+    background: rgba(50,213,131,0.12);
+    border-color: rgba(50,213,131,0.35);
+    color: var(--green);
+  }
+  .empty {
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    max-width: 620px;
+  }
+  .empty h2 { color: var(--text); font-size: 20px; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .chip {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .attach-bar {
+    max-width: 980px;
+    margin: 0 auto 8px auto;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .attach-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(50,213,131,0.12);
+    border: 1px solid rgba(50,213,131,0.35);
+    color: var(--green);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .attach-pill button {
+    background: none; border: none; color: var(--red); cursor: pointer; font-weight: 700;
+  }
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 12px 18px;
+  }
+  .composer {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  textarea {
+    flex: 1;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: none;
+    min-height: 44px;
+    max-height: 180px;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <span>HyperNeutrino-M1</span>
+    <span class="pill">Neutrino-2 · 26.4B</span>
+    <span class="pill pill-ctx" id="h-vctx-badge">HyperContext 256K</span>
+  </div>
+  <div class="hud" id="hud">
+    <span class="hud-item">Chip: <b id="h-chip">Apple M1</b></span>
+    <span class="hud-item">Prefill: <b class="ok" id="h-pf">--</b></span>
+    <span class="hud-item">Decode: <b class="ok" id="h-dec">--</b></span>
+    <span class="hud-item">Mem: <b id="h-mem">--</b></span>
+    <span class="hud-item">KV: <b id="h-kv">--</b></span>
+  </div>
+</header>
+
+<div class="controls">
+  <label>Modo:
+    <select id="speed-mode">
+      <option value="ultra" selected>ultra (v2)</option>
+      <option value="balanced">balanced (48L)</option>
+      <option value="lossless">lossless (exato)</option>
+    </select>
+  </label>
+  <label>HyperCog:
+    <select id="cog-mode">
+      <option value="on" selected>ON (SymPy/NumPy)</option>
+      <option value="off">OFF</option>
+    </select>
+  </label>
+  <label>Raciocínio:
+    <select id="effort">
+      <option value="none">none (direto)</option>
+      <option value="minimal">minimal</option>
+      <option value="low" selected>low (rápido)</option>
+      <option value="medium">medium</option>
+      <option value="high">high (profundo)</option>
+    </select>
+  </label>
+  <label>HyperContext:
+    <select id="ctx-mode">
+      <option value="paged" selected>Paged Neural+2-Hop (256K+)</option>
+      <option value="deep">Deep Map-Reduce Sweep</option>
+    </select>
+  </label>
+  <label>Active GPU:
+    <select id="active-budget">
+      <option value="0" selected>Auto (4K)</option>
+      <option value="6144">6K tok</option>
+      <option value="8192">8K tok</option>
+      <option value="12288">12K tok</option>
+    </select>
+  </label>
+  <label>Spec:
+    <select id="spec-mode">
+      <option value="auto" selected>Auto (Suffix + E3)</option>
+      <option value="suffix">Suffix Only</option>
+      <option value="m1">Direct M=1</option>
+    </select>
+  </label>
+  <label>Temp:
+    <input id="temp" type="number" min="0" max="1.5" step="0.1" value="0.6" style="width:58px">
+  </label>
+  <label>Max tok:
+    <input id="max-tok" type="number" min="32" max="8192" step="64" value="1024" style="width:72px">
+  </label>
+  <button class="btn" id="btn-attach">📎 Anexar Docs (200K+)</button>
+  <input type="file" id="file-input" multiple accept=".txt,.md,.py,.js,.ts,.tsx,.jsx,.json,.csv,.log,.c,.cpp,.h,.hpp,.mm,.rs,.go,.java,.html,.css,.sql,.yaml,.yml,.xml" style="display:none">
+  <button class="btn" id="btn-reset">Limpar Chat &amp; KV</button>
+</div>
+
+<main id="chat">
+  <div class="empty" id="empty-state">
+    <h2>Neutrino-2 26.4B · HyperContext-M1 (256K+ Contexto em 8 GB RAM)</h2>
+    <p>Paginação Virtual Nativa C++17 com <b>Embeddings 256D do próprio Neutrino-2</b>, busca híbrida + expansão <b>2-Hop Multi-Hop</b>, spill automático em NVMe e janela física Metal 4 de 16K com <b>Fermion-KV Block-Skip</b> (~0.5 GB de RAM física!).</p>
+    <div class="chips">
+      <button class="chip" onclick="usePrompt('Escreva uma função Python iterativa e bem tipada para calcular Fibonacci e explique a complexidade.')">Código Python + Complexidade</button>
+      <button class="chip" onclick="usePrompt('Prove passo a passo que existem infinitos números primos da forma 4k+3.')">Prova Matemática (4k+3)</button>
+      <button class="chip" onclick="usePrompt('Explique em português claro como a paginação virtual de contexto permite 256K tokens em 8 GB de RAM.')">HyperContext-M1 (PT)</button>
+      <button class="chip" onclick="document.getElementById('file-input').click()">📎 Anexar Documento / Código (200K+)</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="attach-bar" id="attach-bar"></div>
+  <div class="composer">
+    <textarea id="input" rows="1" placeholder="Digite sua mensagem ou anexe documentos de até 256K+ tokens (Enter envia, Shift+Enter quebra linha)..."></textarea>
+    <button class="btn-stop" id="btn-stop">Parar</button>
+    <button class="btn-primary" id="btn-send">Enviar</button>
+  </div>
+</footer>
+
+<script>
+const chatEl = document.getElementById('chat');
+const inputEl = document.getElementById('input');
+const sendBtn = document.getElementById('btn-send');
+const stopBtn = document.getElementById('btn-stop');
+const resetBtn = document.getElementById('btn-reset');
+const attachBtn = document.getElementById('btn-attach');
+const fileInput = document.getElementById('file-input');
+const attachBar = document.getElementById('attach-bar');
+
+let history = [];
+let attachedFiles = []; // [{name, text, approxToks}]
+let controller = null;
+let sessionGen = 0;
+let defaultsSynced = false;
+
+function usePrompt(txt) {
+  inputEl.value = txt;
+  sendMessage();
+}
+
+function renderAttachments() {
+  if (!attachedFiles.length) {
+    attachBar.style.display = 'none';
+    attachBar.innerHTML = '';
+    return;
+  }
+  attachBar.style.display = 'flex';
+  attachBar.innerHTML = '';
+  attachedFiles.forEach((f, idx) => {
+    const pill = document.createElement('span');
+    pill.className = 'attach-pill';
+    const label = document.createElement('span');
+    label.textContent = `📄 ${f.name} (~${f.approxToks.toLocaleString()} tok)`;
+    pill.appendChild(label);
+    const rm = document.createElement('button');
+    rm.textContent = '×';
+    rm.onclick = () => { attachedFiles.splice(idx, 1); renderAttachments(); };
+    pill.appendChild(rm);
+    attachBar.appendChild(pill);
+  });
+}
+
+attachBtn.onclick = () => fileInput.click();
+fileInput.onchange = async (e) => {
+  for (const file of e.target.files) {
+    const text = await file.text();
+    const approxToks = Math.max(1, Math.round(text.length / 4));
+    attachedFiles.push({ name: file.name, text, approxToks });
+  }
+  fileInput.value = '';
+  renderAttachments();
+};
+
+async function refreshStatus() {
+  try {
+    const r = await fetch('/api/status');
+    const s = await r.json();
+    document.getElementById('h-chip').textContent = `${s.chip_name} (${s.gpu_cores}c)`;
+    document.getElementById('h-vctx-badge').textContent = `HyperContext ${Math.round(s.max_seq / 1024)}K · GPU ${Math.round(s.phys_max_seq / 1024)}K`;
+    if (s.last_prefill_tok_s > 0) {
+      document.getElementById('h-pf').textContent = `${s.last_prefill_tok_s.toFixed(1)} tok/s (${s.last_prefill_path})`;
+    }
+    if (s.last_decode_tok_s > 0) {
+      document.getElementById('h-dec').textContent = `${s.last_decode_tok_s.toFixed(1)} tok/s`;
+    }
+    document.getElementById('h-mem').textContent = `Phys ${s.phys_footprint_gb.toFixed(2)} GB · GPU ${s.gpu_allocated_gb.toFixed(2)}/${s.gpu_budget_gb.toFixed(2)} GB · Ctx ${s.ctx_ram_mb.toFixed(1)} MB`;
+    document.getElementById('h-kv').textContent = `${s.kv_pos}/${s.phys_max_seq} (Virt ${Math.round(s.max_seq/1024)}K)`;
+    if (!defaultsSynced) {
+      defaultsSynced = true;
+      if (typeof s.default_cog === 'boolean') {
+        document.getElementById('cog-mode').value = s.default_cog ? 'on' : 'off';
+      }
+      if (s.default_effort) {
+        const effEl = document.getElementById('effort');
+        if ([...effEl.options].some(o => o.value === s.default_effort)) effEl.value = s.default_effort;
+      }
+      if (typeof s.default_temperature === 'number' && Number.isFinite(s.default_temperature)) {
+        document.getElementById('temp').value = String(s.default_temperature);
+      }
+      if (s.default_speed_mode) {
+        const smEl = document.getElementById('speed-mode');
+        if ([...smEl.options].some(o => o.value === s.default_speed_mode)) smEl.value = s.default_speed_mode;
+      }
+    }
+  } catch (e) {}
+}
+
+function appendUserMsg(displayText) {
+  const emp = document.getElementById('empty-state');
+  if (emp) emp.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'msg user';
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.textContent = displayText;
+  wrap.appendChild(b);
+  chatEl.appendChild(wrap);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+
+function createAssistantMsg() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg assistant';
+  const b = document.createElement('div');
+  b.className = 'bubble';
+
+  const thinkDet = document.createElement('details');
+  thinkDet.className = 'thinking';
+  thinkDet.style.display = 'none';
+  thinkDet.open = true;
+  const sum = document.createElement('summary');
+  sum.textContent = 'Raciocínio interno (Neutrino-2)';
+  const thinkBody = document.createElement('div');
+  thinkBody.className = 'think-body';
+  thinkDet.appendChild(sum);
+  thinkDet.appendChild(thinkBody);
+
+  const textBody = document.createElement('div');
+  textBody.className = 'text-body';
+
+  b.appendChild(thinkDet);
+  b.appendChild(textBody);
+
+  const meta = document.createElement('div');
+  meta.className = 'meta-line';
+  meta.textContent = 'Indexando contexto no HyperContext-M1 e pré-processando no Metal 4...';
+
+  wrap.appendChild(b);
+  wrap.appendChild(meta);
+  chatEl.appendChild(wrap);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  return { thinkDet, thinkBody, textBody, meta };
+}
+
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if ((!text && !attachedFiles.length) || controller) return;
+  inputEl.value = '';
+  inputEl.style.height = '44px';
+
+  let fullContent = text;
+  let displayContent = text;
+  if (attachedFiles.length) {
+    const blob = attachedFiles.map(f => `=== Arquivo: ${f.name} ===\n${f.text}`).join('\n\n');
+    const summary = attachedFiles.map(f => `📄 ${f.name} (~${f.approxToks.toLocaleString()} tok)`).join(' · ');
+    fullContent = `${blob}\n\n${text || 'Resuma os documentos acima.'}`;
+    displayContent = `[Anexos: ${summary}]\n${text || 'Resuma os documentos acima.'}`;
+    attachedFiles = [];
+    renderAttachments();
+  }
+
+  const myGen = sessionGen;
+  appendUserMsg(displayContent);
+  history.push({ role: 'user', content: fullContent });
+
+  const ui = createAssistantMsg();
+  sendBtn.disabled = true;
+  stopBtn.style.display = 'inline-block';
+  controller = new AbortController();
+
+  let fullText = '';
+  let fullThink = '';
+
+  const rawTemp = parseFloat(document.getElementById('temp').value);
+  const safeTemp = Number.isFinite(rawTemp) ? rawTemp : 0.6;
+  const rawMax = parseInt(document.getElementById('max-tok').value, 10);
+  const safeMax = Number.isFinite(rawMax) && rawMax >= 1 ? rawMax : 1024;
+
+  try {
+    const resp = await fetch('/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        model: 'neutrino-2',
+        messages: history,
+        stream: true,
+        speed_mode: document.getElementById('speed-mode').value,
+        enable_cog: document.getElementById('cog-mode').value === 'on',
+        reasoning_effort: document.getElementById('effort').value,
+        spec_mode: document.getElementById('spec-mode').value,
+        context_mode: document.getElementById('ctx-mode').value,
+        active_budget: parseInt(document.getElementById('active-budget').value, 10) || 0,
+        temperature: safeTemp,
+        max_tokens: safeMax,
+      }),
+    });
+    if (!resp.ok) {
+      let errMsg = `HTTP ${resp.status}`;
+      try {
+        const ej = await resp.json();
+        errMsg = ej?.error?.message || ej?.error || errMsg;
+      } catch (e) {}
+      throw new Error(errMsg);
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const payload = line.slice(6).trim();
+        if (payload === '[DONE]') continue;
+        const ev = JSON.parse(payload);
+        const delta = ev.choices?.[0]?.delta || {};
+        if (delta.reasoning_content) {
+          ui.thinkDet.style.display = 'block';
+          fullThink += delta.reasoning_content;
+          ui.thinkBody.textContent = fullThink;
+        }
+        if (delta.content) {
+          if (ui.thinkDet.style.display === 'block' && ui.thinkDet.open && fullText.length === 0) {
+            ui.thinkDet.open = false;
+          }
+          fullText += delta.content;
+          ui.textBody.textContent = fullText;
+        }
+        if (ev.hyper_live) {
+          ui.meta.textContent = `Gerando · ${ev.hyper_live.live_tok_s} tok/s · ${ev.hyper_live.tokens} tokens · fonte: ${ev.hyper_live.source}`;
+          document.getElementById('h-dec').textContent = `${ev.hyper_live.live_tok_s} tok/s`;
+        }
+        if (ev.hyper_telemetry) {
+          const t = ev.hyper_telemetry;
+          const vBadge = t.last_virtual_active
+            ? `<span class="tag tag-ctx">HyperContext: ${t.last_virtual_input_tokens.toLocaleString()} → ${t.last_active_prompt_tokens.toLocaleString()} tok (${t.last_ctx_compression.toFixed(1)}× · ${t.last_selected_pages}/${t.last_total_pages}p · 2hop:${t.last_multihop_pages} · ${(t.last_ctx_index_ms + t.last_ctx_retrieve_ms).toFixed(0)}ms)</span>`
+            : '';
+          const cogBadge = (t.cog_kernel_calls > 0)
+            ? `<span class="tag tag-ctx">HyperCog: ${t.cog_kernel_calls} calls (${(t.cog_kernel_ms || 0).toFixed(1)}ms)</span>`
+            : '';
+          ui.meta.innerHTML =
+            vBadge +
+            cogBadge +
+            `<span class="tag">Prefill: ${t.last_prefill_tok_s.toFixed(1)} tok/s (${t.last_prefill_path})</span>` +
+            `<span class="tag">TTFT: ${t.last_ttft_ms.toFixed(0)} ms</span>` +
+            `<span class="tag">Decode: ${t.last_decode_tok_s.toFixed(1)} tok/s</span>` +
+            `<span class="tag">Tokens: ${t.last_gen_tokens}</span>` +
+            `<span class="tag">Phys RAM: ${t.phys_footprint_gb.toFixed(2)} GB</span>`;
+          refreshStatus();
+        }
+        chatEl.scrollTop = chatEl.scrollHeight;
+      }
+    }
+    if (myGen === sessionGen) {
+      history.push({ role: 'assistant', content: fullText });
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      ui.meta.textContent += ' · Interrompido';
+      if (myGen === sessionGen) {
+        if (fullText) history.push({ role: 'assistant', content: fullText });
+        else if (history.length && history[history.length - 1].role === 'user') history.pop();
+      }
+    } else {
+      ui.meta.textContent = `Erro: ${err.message}`;
+      if (myGen === sessionGen && history.length && history[history.length - 1].role === 'user') {
+        history.pop();
+      }
+    }
+  } finally {
+    controller = null;
+    sendBtn.disabled = false;
+    stopBtn.style.display = 'none';
+    refreshStatus();
+  }
+}
+
+stopBtn.onclick = async () => {
+  if (controller) controller.abort();
+  try { await fetch('/api/stop', { method: 'POST' }); } catch (e) {}
+};
+
+resetBtn.onclick = async () => {
+  sessionGen++;
+  if (controller) controller.abort();
+  history = [];
+  attachedFiles = [];
+  renderAttachments();
+  chatEl.innerHTML = '';
+  try { await fetch('/api/reset', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{"clear_snapshots":true}' }); } catch (e) {}
+  refreshStatus();
+};
+
+sendBtn.onclick = sendMessage;
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+inputEl.addEventListener('input', () => {
+  inputEl.style.height = '44px';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 180) + 'px';
+});
+
+refreshStatus();
+setInterval(refreshStatus, 8000);
+</script>
+</body>
+</html>

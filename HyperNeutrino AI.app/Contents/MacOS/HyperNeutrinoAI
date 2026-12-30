@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Locate HyperNeutrino engine root relative to this .app bundle (or fallback to standard location)
+APP_PARENT="$(cd "$(dirname "$0")/../../.." && pwd)"
+if [[ -x "$APP_PARENT/hyper-neutrino-os" ]]; then
+    ENGINE_ROOT="$APP_PARENT"
+elif [[ -x "${HYPER_NEUTRINO_ROOT:-}/hyper-neutrino-os" ]]; then
+    ENGINE_ROOT="${HYPER_NEUTRINO_ROOT}"
+elif [[ -x "$HOME/Downloads/IA/hyper_neutrino/hyper-neutrino-os" ]]; then
+    ENGINE_ROOT="$HOME/Downloads/IA/hyper_neutrino"
+else
+    osascript -e 'display alert "HyperNeutrino AI" message "Não foi possível localizar o executável hyper-neutrino-os." as critical'
+    exit 1
+fi
+
+# Launch Dedicated AI-OS Console in a fresh clean Terminal window
+CMD="clear && cd \"$ENGINE_ROOT\" && ./hyper-neutrino-os --extreme --speed-mode ultra --effort low"
+osascript <<EOF
+tell application "Terminal"
+    activate
+    do script "$CMD"
+end tell
+EOF
